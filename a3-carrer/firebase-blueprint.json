@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "Save": {
+      "title": "Save",
+      "description": "A career mode save file containing all club and progress data.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the save." },
+        "club": { "type": "string", "description": "Current club name." },
+        "activeSeason": { "type": "string", "description": "Current season (e.g., 2025/26)." },
+        "budget": { "type": "number", "description": "Available transfer budget." },
+        "userId": { "type": "string", "description": "Owner of the save." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "club", "userId"]
+    },
+    "Player": {
+      "title": "Player",
+      "description": "A player belonging to a club in a career save.",
+      "type": "object",
+      "properties": {
+        "saveId": { "type": "string" },
+        "name": { "type": "string" },
+        "age": { "type": "integer" },
+        "position": { "type": "string" },
+        "overall": { "type": "integer" },
+        "potential": { "type": "integer" },
+        "salary": { "type": "number" },
+        "marketValue": { "type": "number" },
+        "nationality": { "type": "string" },
+        "preferredFoot": { "type": "string", "enum": ["Right", "Left", "Both"] },
+        "isPromoted": { "type": "boolean" },
+        "isCaptain": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["saveId", "name", "overall"]
+    },
+    "EvolutionLog": {
+      "title": "EvolutionLog",
+      "description": "Historical record of player attribute changes.",
+      "type": "object",
+      "properties": {
+        "saveId": { "type": "string" },
+        "playerId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "overall": { "type": "integer" },
+        "potential": { "type": "integer" }
+      },
+      "required": ["saveId", "playerId", "overall"]
+    },
+    "Transfer": {
+      "title": "Transfer",
+      "description": "Record of player transfer activity.",
+      "type": "object",
+      "properties": {
+        "saveId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "type": { "type": "string", "enum": ["In", "Out", "Loan"] },
+        "fromClub": { "type": "string" },
+        "toClub": { "type": "string" },
+        "value": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["saveId", "playerName", "type"]
+    },
+    "Season": {
+      "title": "Season",
+      "description": "Yearly summary of club performance.",
+      "type": "object",
+      "properties": {
+        "saveId": { "type": "string" },
+        "year": { "type": "string" },
+        "league": { "type": "string" },
+        "position": { "type": "integer" },
+        "trophies": { "type": "array", "items": { "type": "string" } },
+        "topScorer": { "type": "string" },
+        "bestPlayer": { "type": "string" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "matches": { "type": "integer" },
+            "goals": { "type": "integer" },
+            "assists": { "type": "integer" },
+            "cleanSheets": { "type": "integer" }
+          }
+        }
+      },
+      "required": ["saveId", "year"]
+    }
+  },
+  "firestore": {
+    "/saves/{saveId}": { "schema": "Save", "description": "User career saves." },
+    "/saves/{saveId}/players/{playerId}": { "schema": "Player", "description": "Players in a specific save." },
+    "/saves/{saveId}/evolution_logs/{logId}": { "schema": "EvolutionLog", "description": "Player evolution logs." },
+    "/saves/{saveId}/transfers/{transferId}": { "schema": "Transfer", "description": "Transfer records." },
+    "/saves/{saveId}/seasons/{seasonId}": { "schema": "Season", "description": "Seasonal performance data." }
+  }
+}
